@@ -270,7 +270,7 @@ pub const BitInputStream = struct {
 const ByteInputStream = struct {
     allocator: std.mem.Allocator,
     stream: InputStream,
-    data: [1]u8 = [1]u8{0} ** 1,
+    data: [1]u8 = @splat(0),
     bit_index: usize,
     len: usize,
     array: []u1 = &[0]u1{},

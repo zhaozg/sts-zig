@@ -16,8 +16,8 @@ fn linear_complexity_destroy(self: *detect.StatDetect) void {
 // Berlekamp-Massey算法，返回线性复杂度
 fn berlekamp_massey(seq: []const u8) usize {
     const M = seq.len;
-    var c = [_]u8{0} ** 500;
-    var b = [_]u8{0} ** 500;
+    var c: [500]u8 = @splat(0);
+    var b: [500]u8 = @splat(0);
     c[0] = 1;
     b[0] = 1;
     var L: usize = 0;
@@ -79,7 +79,7 @@ fn linear_complexity_iterate(self: *detect.StatDetect, bits: *const io.BitInputS
 
     // NIST推荐区间
     const pi = [_]f64{ 0.010417, 0.03125, 0.125, 0.5, 0.25, 0.083333 };
-    var v = [_]usize{0} ** K;
+    var v: [K]usize = @splat(0);
 
     const mean = @as(f64, @floatFromInt(M)) / 2.0 + (9.0 + std.math.pow(f64, -1.0, @as(f64, @floatFromInt(M)))) / 36.0;
 

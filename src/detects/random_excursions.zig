@@ -9,14 +9,14 @@ const NUMBER_OF_STATES_RND_EXCURSION = 2 * MAX_EXCURSION_RND_EXCURSION;
 const DEGREES_OF_FREEDOM_RND_EXCURSION = 6;
 
 const RandomExcursionsState = struct {
-    pi: [MAX_EXCURSION_RND_EXCURSION][DEGREES_OF_FREEDOM_RND_EXCURSION]f64 = .{[_]f64{0} ** DEGREES_OF_FREEDOM_RND_EXCURSION} ** MAX_EXCURSION_RND_EXCURSION,
+    pi: [MAX_EXCURSION_RND_EXCURSION][DEGREES_OF_FREEDOM_RND_EXCURSION]f64 = @splat(@splat(0)),
 };
 
 pub const RandomExcursionsResult = struct {
-    counter: [NUMBER_OF_STATES_RND_EXCURSION]usize = .{0} ** NUMBER_OF_STATES_RND_EXCURSION, // 每个状态的卡方统计量
-    v_value: [NUMBER_OF_STATES_RND_EXCURSION]f64 = .{0} ** NUMBER_OF_STATES_RND_EXCURSION, // 每个状态的卡方统计量
-    p_value: [NUMBER_OF_STATES_RND_EXCURSION]f64 = .{0} ** NUMBER_OF_STATES_RND_EXCURSION, // 每个状态的p值
-    passed: [NUMBER_OF_STATES_RND_EXCURSION]bool = .{true} ** NUMBER_OF_STATES_RND_EXCURSION, // 每个状态是否通过
+    counter: [NUMBER_OF_STATES_RND_EXCURSION]usize = @splat(0), // 每个状态的卡方统计量
+    v_value: [NUMBER_OF_STATES_RND_EXCURSION]f64 = @splat(0), // 每个状态的卡方统计量
+    p_value: [NUMBER_OF_STATES_RND_EXCURSION]f64 = @splat(0), // 每个状态的p值
+    passed: [NUMBER_OF_STATES_RND_EXCURSION]bool = @splat(true), // 每个状态是否通过
     nCycles: usize = 0, // 每个状态的循环数
 };
 
@@ -179,7 +179,7 @@ fn random_excursions_iterate(self: *detect.StatDetect, bits: *const io.BitInputS
 
     // 定义关注的状态值
     const states = [_]i32{ -4, -3, -2, -1, 1, 2, 3, 4 };
-    var freq_table = [_][DEGREES_OF_FREEDOM_RND_EXCURSION]usize{[_]usize{0} ** DEGREES_OF_FREEDOM_RND_EXCURSION} ** 8; // [状态索引][频次桶]
+    var freq_table: [8][DEGREES_OF_FREEDOM_RND_EXCURSION]usize = @splat(@splat(0)); // [状态索引][频次桶]
 
     // 遍历每个循环统计状态频次
     var start: usize = 0;
@@ -187,7 +187,7 @@ fn random_excursions_iterate(self: *detect.StatDetect, bits: *const io.BitInputS
     for (0..J) |j| {
         start = stop;
         stop = items[j];
-        var count: [8]usize = .{0} ** 8;
+        var count: [8]usize = @splat(0);
 
         // 统计当前循环中各状态出现次数
         for (start..stop) |i| {

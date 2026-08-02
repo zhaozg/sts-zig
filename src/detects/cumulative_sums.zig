@@ -10,10 +10,10 @@ pub const CumulativeSumsParam = struct {
 const NUMBER_OF_STATES_CUMULATIVESUMS = 2;
 
 pub const CumulativeSumsResult = struct {
-    v_value: [NUMBER_OF_STATES_CUMULATIVESUMS]f64 = .{0} ** NUMBER_OF_STATES_CUMULATIVESUMS, // 每个状态的卡方统计量
-    p_value: [NUMBER_OF_STATES_CUMULATIVESUMS]f64 = .{0} ** NUMBER_OF_STATES_CUMULATIVESUMS, // 每个状态的p值
-    q_value: [NUMBER_OF_STATES_CUMULATIVESUMS]f64 = .{0} ** NUMBER_OF_STATES_CUMULATIVESUMS, // 每个状态的q值
-    passed: [NUMBER_OF_STATES_CUMULATIVESUMS]bool = .{true} ** NUMBER_OF_STATES_CUMULATIVESUMS, // 每个状态是否通过
+    v_value: [NUMBER_OF_STATES_CUMULATIVESUMS]f64 = @splat(0), // 每个状态的卡方统计量
+    p_value: [NUMBER_OF_STATES_CUMULATIVESUMS]f64 = @splat(0), // 每个状态的p值
+    q_value: [NUMBER_OF_STATES_CUMULATIVESUMS]f64 = @splat(0), // 每个状态的q值
+    passed: [NUMBER_OF_STATES_CUMULATIVESUMS]bool = @splat(true), // 每个状态是否通过
 };
 
 fn cumulative_sums_print(self: *detect.StatDetect, result: *const detect.DetectResult, level: detect.PrintLevel) void {

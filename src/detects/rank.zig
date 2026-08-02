@@ -45,7 +45,7 @@ fn rank_iterate(self: *detect.StatDetect, bits: *const io.BitInputStream) detect
         };
     };
 
-    var freq = [_]usize{0} ** 3; // 32, 31, <31
+    var freq: [3]usize = @splat(0); // 32, 31, <31
 
     for (0..N) |_| {
         matrix.resetMatrix(mat);

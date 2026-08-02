@@ -6,10 +6,10 @@ const std = @import("std");
 const NUMBER_OF_STATES_LONGEST_RUN = 2;
 
 pub const LongestRunResult = struct {
-    v_value: [NUMBER_OF_STATES_LONGEST_RUN]f64 = .{0} ** NUMBER_OF_STATES_LONGEST_RUN, // 每个状态的卡方统计量
-    p_value: [NUMBER_OF_STATES_LONGEST_RUN]f64 = .{0} ** NUMBER_OF_STATES_LONGEST_RUN, // 每个状态的p值
-    q_value: [NUMBER_OF_STATES_LONGEST_RUN]f64 = .{0} ** NUMBER_OF_STATES_LONGEST_RUN, // 每个状态的q值
-    passed: [NUMBER_OF_STATES_LONGEST_RUN]bool = .{true} ** NUMBER_OF_STATES_LONGEST_RUN, // 每个状态是否通过
+    v_value: [NUMBER_OF_STATES_LONGEST_RUN]f64 = @splat(0), // 每个状态的卡方统计量
+    p_value: [NUMBER_OF_STATES_LONGEST_RUN]f64 = @splat(0), // 每个状态的p值
+    q_value: [NUMBER_OF_STATES_LONGEST_RUN]f64 = @splat(0), // 每个状态的q值
+    passed: [NUMBER_OF_STATES_LONGEST_RUN]bool = @splat(true), // 每个状态是否通过
 };
 
 fn longest_run_print(self: *detect.StatDetect, result: *const detect.DetectResult, level: detect.PrintLevel) void {
@@ -132,8 +132,8 @@ fn longest_run_iterate(self: *detect.StatDetect, bits: *const io.BitInputStream)
     const K: u3 = if (M == 8) 3 else if (M == 128) 5 else 6;
 
     // K + 1 个集合
-    var v0 = [_]usize{0} ** 7;
-    var v1 = [_]usize{0} ** 7;
+    var v0: [7]usize = @splat(0);
+    var v1: [7]usize = @splat(0);
 
     for (0..N) |_| {
         // Step 2: 块内计数

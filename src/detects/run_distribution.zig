@@ -29,9 +29,9 @@ fn run_distribution_iterate(self: *detect.StatDetect, bits: *const io.BitInputSt
     const k = calcK(n);
 
     // Step 2: 分别统计0-run和1-run
-    var v0: [64]usize = [_]usize{0} ** 64;
-    var v1: [64]usize = [_]usize{0} ** 64;
-    var e: [64]f64 = [_]f64{0.0} ** 64;
+    var v0: [64]usize = @splat(0);
+    var v1: [64]usize = @splat(0);
+    var e: [64]f64 = @splat(0.0);
 
     var l0: usize = 1;
     var l1: usize = 1;

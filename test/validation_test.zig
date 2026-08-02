@@ -89,7 +89,10 @@ test "validation: comprehensive input validation" {
     const allocator = std.testing.allocator;
 
     // Create test data
-    const test_data = "1101001011010010110100101101001011010010110100101101001011010010110100101101001011010010" ** 50;
+    const base_str = "1101001011010010110100101101001011010010110100101101001011010010110100101101001011010010";
+    var slices: [50][]const u8 = @splat(base_str);
+    const test_data = try std.mem.concat(allocator, u8, &slices);
+    defer allocator.free(test_data);
     const input_stream = io.InputStream.fromMemory(allocator, test_data);
     const bits = io.BitInputStream.fromAsciiInputStream(allocator, input_stream);
     defer bits.close();

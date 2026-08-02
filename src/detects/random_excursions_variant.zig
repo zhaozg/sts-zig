@@ -8,10 +8,10 @@ const MAX_EXCURSION_RND_EXCURSION_VAR = 9;
 const NUMBER_OF_STATES_RND_EXCURSION_VAR = 2 * MAX_EXCURSION_RND_EXCURSION_VAR;
 
 pub const RandomExcursionsVariantResult = struct {
-    counter: [NUMBER_OF_STATES_RND_EXCURSION_VAR]usize = .{0} ** NUMBER_OF_STATES_RND_EXCURSION_VAR, // 每个状态的卡方统计量
-    v_value: [NUMBER_OF_STATES_RND_EXCURSION_VAR]f64 = .{0} ** NUMBER_OF_STATES_RND_EXCURSION_VAR, // 每个状态的卡方统计量
-    p_value: [NUMBER_OF_STATES_RND_EXCURSION_VAR]f64 = .{0} ** NUMBER_OF_STATES_RND_EXCURSION_VAR, // 每个状态的p值
-    passed: [NUMBER_OF_STATES_RND_EXCURSION_VAR]bool = .{true} ** NUMBER_OF_STATES_RND_EXCURSION_VAR, // 每个状态是否通过
+    counter: [NUMBER_OF_STATES_RND_EXCURSION_VAR]usize = @splat(0), // 每个状态的卡方统计量
+    v_value: [NUMBER_OF_STATES_RND_EXCURSION_VAR]f64 = @splat(0), // 每个状态的卡方统计量
+    p_value: [NUMBER_OF_STATES_RND_EXCURSION_VAR]f64 = @splat(0), // 每个状态的p值
+    passed: [NUMBER_OF_STATES_RND_EXCURSION_VAR]bool = @splat(true), // 每个状态是否通过
     nCycles: usize = 0, // 每个状态的循环数
 };
 

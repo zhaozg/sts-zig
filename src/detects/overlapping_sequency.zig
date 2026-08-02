@@ -45,9 +45,9 @@ fn overlapping_sequency_iterate(self: *detect.StatDetect, bits: *const io.BitInp
 
     defer self.allocator.free(arr);
 
-    var n_arr: [1 << 8]usize = [_]usize{0} ** (1 << 8);
-    var n1_arr: [1 << 8]usize = [_]usize{0} ** (1 << 8);
-    var n2_arr: [1 << 8]usize = [_]usize{0} ** (1 << 8);
+    var n_arr: [1 << 8]usize = @splat(0);
+    var n1_arr: [1 << 8]usize = @splat(0);
+    var n2_arr: [1 << 8]usize = @splat(0);
 
     var i: usize = 0;
 

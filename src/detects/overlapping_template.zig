@@ -70,7 +70,7 @@ fn overlapping_template_iterate(self: *detect.StatDetect, bits: *const io.BitInp
     }
 
     // 3. 统计 v
-    var v = [_]usize{0} ** (K + 1);
+    var v: [K + 1]usize = @splat(0);
     for (0..N) |blk| {
         const offset = blk * M;
         var count: usize = 0;

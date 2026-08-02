@@ -1,8 +1,17 @@
 const std = @import("std");
 
+fn getRunArgs(b: *std.Build) ?[]const []const u8 {
+    if (@hasField(std.Build, "args")) {
+        return b.args;
+    } else {
+        return b.option([]const []const u8, "args", "Arguments to pass to the executable");
+    }
+}
+
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const run_args = getRunArgs(b);
 
     // 获取 fft-zig 依赖
     const fft_dep = b.dependency("fft", .{
@@ -137,7 +146,7 @@ pub fn build(b: *std.Build) void {
 
     const datagen_step = b.step("datagen", "Run data generator");
     const run_datagen = b.addRunArtifact(datagen_exe);
-    if (b.args) |args| {
+    if (run_args) |args| {
         run_datagen.addArgs(args);
     }
     datagen_step.dependOn(&run_datagen.step);

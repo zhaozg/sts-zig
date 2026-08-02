@@ -41,7 +41,7 @@ fn non_veerlapping_template_print(self: *detect.StatDetect, result: *const detec
         std.debug.print("\n", .{});
         for (0..results.n) |i| {
             // Reconstruct template pattern for display
-            var template_bits = [_]u1{0} ** 9;
+            var template_bits: [9]u1 = @splat(0);
             patternToBits(results.template_patterns[i], results.template_size, template_bits[0..results.template_size]);
 
             std.debug.print("\tState {d:3}: {}{}{}{}{}{}{}{}{} passed={s}, V = {d:10.6} P = {d:.6}\n", .{
@@ -251,7 +251,7 @@ fn non_overlapping_template_iterate(self: *detect.StatDetect, bits: *const io.Bi
         defer self.allocator.free(template);
         patternToBits(pattern, m, template);
 
-        var Wj = [_]usize{0} ** BLOCKS_NON_OVERLAPPING;
+        var Wj: [BLOCKS_NON_OVERLAPPING]usize = @splat(0);
         for (0..BLOCKS_NON_OVERLAPPING) |block_idx| {
             var count: usize = 0;
             var j: usize = 0;
